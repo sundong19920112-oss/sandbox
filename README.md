@@ -1,5 +1,7 @@
 # sandbox
 
+[![CI](https://github.com/sundong19920112-oss/sandbox/actions/workflows/ci.yml/badge.svg)](https://github.com/sundong19920112-oss/sandbox/actions/workflows/ci.yml)
+
 A small playground for trying the Grok API with plain Python — no frameworks,
 no dependencies beyond the standard library.
 
@@ -13,7 +15,7 @@ no dependencies beyond the standard library.
 ## Setup
 
 ```bash
-export XAI_API_KEY="xai-..."
+export XAI_API_KEY=<redacted>
 ```
 
 The model is picked up from `GROK_MODEL` (default: `grok-4-fast`).
@@ -36,7 +38,12 @@ python3 grok_sandbox.py chat "Hello" --dry-run
 A scratch repo for experimenting with Grok calls before wiring them into a
 real tool. Nothing here is production code — it is meant to be read, run,
 and thrown away.
-```
+
+## Continuous integration
+
+A GitHub Actions workflow (`.github/workflows/ci.yml`) runs on every push and
+pull request, plus a weekly smoke test: it compile-checks the script and runs
+a dry-run chat (no API call, no real key needed).
 
 ## License
 
